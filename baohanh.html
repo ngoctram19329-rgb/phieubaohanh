@@ -2,136 +2,79 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <title>Phiếu bảo hành - LocketGold</title>
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-
+  <title>Phiếu bảo hành</title>
   <style>
-    body {
-      font-family: Arial;
-      background: #f5f5f5;
-      padding: 20px;
-      text-align: center;
-    }
-    .card {
-      max-width: 600px;
-      margin: auto;
-      background: white;
-      padding: 25px;
-      border-radius: 10px;
-      box-shadow: 0 0 10px rgba(0,0,0,0.1);
-      text-align: left;
-    }
-    h2 {
-      text-align: center;
-      color: #d4af37;
-    }
-    .section {
-      margin-top: 20px;
-    }
-    input {
-      width: 100%;
-      padding: 8px;
-      margin: 5px 0;
-    }
-    .text {
-      margin: 5px 0;
-    }
-    button {
-      margin-top: 20px;
-      padding: 12px 20px;
-      background: #d4af37;
-      border: none;
-      color: white;
-      cursor: pointer;
-      border-radius: 5px;
-    }
+    body { font-family: Arial, sans-serif; padding: 20px; line-height: 1.5; }
+    h1, h2 { margin-bottom: 10px; }
+    hr { border: 0; border-top: 1px solid #000; margin: 10px 0; }
+    label { display: block; margin-top: 10px; }
+    input { width: 100%; padding: 5px; margin-top: 5px; }
+    button { padding: 5px 10px; margin-top: 10px; }
+    .section { margin-bottom: 15px; }
   </style>
 </head>
 <body>
 
-<div id="phieu" class="card">
-  <h2>PHIẾU BẢO HÀNH SẢN PHẨM</h2>
-  <p style="text-align:center;"><b>LocketGold by ChumChum</b></p>
+<h1 id="title">PHIẾU BẢO HÀNH</h1>
+<h2 id="brand">LocketGold by ChumChum</h2>
+<hr>
 
-  <div class="section">
-    <b>1. Thông tin khách hàng</b>
-
-    Họ và tên:
-    <input id="name">
-    <div id="nameText" class="text"></div>
-
-    Số điện thoại:
-    <input id="phone">
-    <div id="phoneText" class="text"></div>
-  </div>
-
-  <div class="section">
-    <b>2. Thông tin đơn hàng</b>
-
-    Sản phẩm:
-    <input id="product" placeholder="Shadowrocket / Username">
-    <div id="productText" class="text"></div>
-
-    Ngày mua:
-    <input id="date" type="date">
-    <div id="dateText" class="text"></div>
-  </div>
-
-  <div class="section">
-    <b>3. Chính sách bảo hành</b><br>
-    • Thời hạn: Vĩnh viễn <br>
-    • Áp dụng: Lỗi hệ thống gây mất Gold tự động
-  </div>
-
-  <div class="section">
-    <b>4. Trường hợp không bảo hành</b><br>
-    • Tự làm mất tài khoản / đổi thiết bị <br>
-    • Mất Gold do phía người dùng
-  </div>
-
-  <div class="section">
-    <b>5. Phí hỗ trợ</b><br>
-    • Kick lại Gold (Shadowrocket): 10.000đ <br>
-    • Kick lại Gold (Username): Miễn phí
-  </div>
-
-  <div class="section" style="text-align:center;">
-    <b>Liên hệ bảo hành</b><br>
-    Zalo: 0346658742 <br><br>
-    LocketGold by ChumChum
-  </div>
+<div class="section">
+  <h3>1. Thông tin khách hàng</h3>
+  <label>Họ và tên: <input id="name" placeholder="Nhập họ và tên"></label>
+  <label>Số điện thoại: <input id="phone" placeholder="Nhập số điện thoại"></label>
 </div>
 
-<button onclick="createWarranty()">Tạo phiếu & lưu ảnh</button>
+<div class="section">
+  <h3>2. Thông tin đơn hàng</h3>
+  <label>Sản phẩm: <input id="product" placeholder="Nhập sản phẩm"></label>
+  <label>Ngày mua: <input id="date" type="date"></label>
+</div>
+
+<div class="section">
+  <h3>3. Chính sách bảo hành</h3>
+  <p>• Thời hạn: Vĩnh viễn</p>
+  <p>• Áp dụng: Lỗi hệ thống gây mất Gold tự động</p>
+</div>
+
+<div class="section">
+  <h3>4. Trường hợp không bảo hành</h3>
+  <p>• Tự làm mất tài khoản / đổi thiết bị</p>
+  <p>• Mất Gold do phía người dùng</p>
+</div>
+
+<div class="section">
+  <h3>5. Phí hỗ trợ</h3>
+  <p>• Kick lại Gold (Shadowrocket): 10.000đ</p>
+  <p>• Kick lại Gold (Username): Miễn phí</p>
+</div>
+
+<div class="section">
+  <h3>6. Quy định</h3>
+  <p>• Cung cấp đầy đủ thông tin mua hàng khi yêu cầu bảo hành</p>
+  <p>• Từ chối hỗ trợ nếu thông tin không hợp lệ hoặc có dấu hiệu gian lận</p>
+</div>
+
+<hr>
+<p>Liên hệ bảo hành: Zalo: 0346658742</p>
+<p>LocketGold by ChumChum</p>
+
+<button onclick="updateInfo()">Cập nhật phiếu</button>
 
 <script>
-function createWarranty() {
-  // lấy dữ liệu
-  const name = document.getElementById("name").value;
-  const phone = document.getElementById("phone").value;
-  const product = document.getElementById("product").value;
-  const date = document.getElementById("date").value;
+function updateInfo() {
+  document.getElementById('title').innerText = 'PHIẾU BẢO HÀNH';
+  document.getElementById('brand').innerText = 'LocketGold by ChumChum';
+  
+  const name = document.getElementById('name').value;
+  const phone = document.getElementById('phone').value;
+  const product = document.getElementById('product').value;
+  const date = document.getElementById('date').value;
 
-  // đổ ra text
-  document.getElementById("nameText").innerText = name;
-  document.getElementById("phoneText").innerText = phone;
-  document.getElementById("productText").innerText = product;
-  document.getElementById("dateText").innerText = date;
-
-  // ẩn input
-  document.querySelectorAll("input").forEach(i => i.style.display = "none");
-
-  // chụp ảnh
-  html2canvas(document.getElementById("phieu")).then(canvas => {
-    const link = document.createElement("a");
-    link.download = "phieu-bao-hanh.png";
-    link.href = canvas.toDataURL();
-    link.click();
-
-    // hiện lại input để làm phiếu tiếp
-    document.querySelectorAll("input").forEach(i => i.style.display = "block");
-  });
+  if(name) document.getElementById('title').insertAdjacentHTML('beforeend', '<br>Họ và tên: ' + name);
+  if(phone) document.getElementById('title').insertAdjacentHTML('beforeend', '<br>SĐT: ' + phone);
+  if(product) document.getElementById('brand').insertAdjacentHTML('beforeend', '<br>Sản phẩm: ' + product);
+  if(date) document.getElementById('brand').insertAdjacentHTML('beforeend', '<br>Ngày mua: ' + date);
 }
 </script>
 
